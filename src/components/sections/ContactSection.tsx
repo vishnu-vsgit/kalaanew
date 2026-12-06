@@ -96,13 +96,24 @@ export function ContactSection({
         }),
       });
 
-      const data = (await response.json()) as {
+      const rawText = await response.text();
+      let data: {
         ok?: boolean;
         emailDelivered?: boolean;
         message?: string;
         error?: string;
         fieldErrors?: Record<string, string[]>;
-      };
+      } = {};
+
+      try {
+        data = JSON.parse(rawText) as typeof data;
+      } catch {
+        setSubmitResult({
+          type: "error",
+          message: `The server returned an unexpected response (${response.status}). If running locally, restart your dev server, or email vishnu@kalaa.systems directly.`,
+        });
+        return;
+      }
 
       if (!response.ok || !data.ok) {
         if (data.fieldErrors) setFieldErrors(data.fieldErrors);
