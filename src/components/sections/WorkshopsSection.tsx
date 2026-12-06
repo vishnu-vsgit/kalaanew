@@ -35,7 +35,7 @@ export function WorkshopsSection({
       <div className="mx-auto max-w-[1440px]">
         <div
           data-scroll-reveal
-          className="mb-8 grid gap-5 sm:mb-14 sm:gap-6 lg:grid-cols-12 lg:items-end"
+          className="mb-8 grid gap-5 sm:mb-14 sm:gap-6 lg:grid-cols-12 lg:items-start lg:gap-12"
         >
           <div className="lg:col-span-5">
             <p className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.2em] text-neutral-400 sm:mb-3">
@@ -54,7 +54,6 @@ export function WorkshopsSection({
             ) : null}
             <MagneticButton
               onClick={() => onEnquireWorkshop(programmes[0]?.title)}
-              dataCursor="WORKSHOP"
               className="inline-flex min-h-[48px] w-full items-center justify-between gap-2.5 bg-white px-5 py-3 font-mono-meta text-[11px] font-medium uppercase tracking-[0.12em] text-black transition-colors hover:bg-neutral-200 sm:w-auto sm:justify-center sm:px-6 sm:tracking-[0.14em]"
             >
               <span>{copy.cta_label || "Enquire for a Training Session"}</span>
@@ -76,14 +75,6 @@ export function WorkshopsSection({
               }`}
             >
               <div>
-                <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4 sm:gap-4">
-                  <span className="font-mono-meta text-[11px] uppercase tracking-[0.18em] text-neutral-400">
-                    0{idx + 1}
-                  </span>
-                  <span className="font-mono-meta border border-white/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.12em] text-neutral-200 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
-                    {programme.delivery_mode}
-                  </span>
-                </div>
                 <h3 className="font-display text-xl font-semibold tracking-tight text-white sm:text-3xl">
                   {programme.title}
                 </h3>

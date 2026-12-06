@@ -153,7 +153,7 @@ export function ContactSection({
       <div className="mx-auto max-w-[1440px]">
         <div
           data-scroll-reveal
-          className="mb-8 grid gap-4 sm:mb-14 sm:gap-6 lg:grid-cols-12 lg:items-end"
+          className="mb-8 grid gap-4 sm:mb-14 sm:gap-6 lg:grid-cols-12 lg:items-start lg:gap-12"
         >
           <div className="lg:col-span-5">
             <p className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.2em] text-neutral-400 sm:mb-3">
@@ -170,7 +170,7 @@ export function ContactSection({
           ) : null}
         </div>
 
-        <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Direct contact channels: sits below the form on mobile, left column on desktop */}
           <div className="order-2 lg:order-1 lg:col-span-5">
             <div className="grid h-full grid-cols-1 gap-5 border border-white/15 bg-neutral-950/50 p-5 sm:grid-cols-2 sm:p-8 lg:flex lg:flex-col lg:justify-between lg:gap-6">
@@ -254,7 +254,7 @@ export function ContactSection({
                 }`}
               >
                 <span className="font-mono-meta block text-[9px] uppercase tracking-[0.14em] opacity-70 sm:text-[10px] sm:tracking-[0.16em]">
-                  01 — Studio
+                  Studio Enquiry
                 </span>
                 <span className="font-display text-xs font-semibold sm:text-base">
                   Design Project
@@ -273,7 +273,7 @@ export function ContactSection({
                 }`}
               >
                 <span className="font-mono-meta block text-[9px] uppercase tracking-[0.14em] opacity-70 sm:text-[10px] sm:tracking-[0.16em]">
-                  02 — Offline
+                  On-Campus
                 </span>
                 <span className="font-display text-xs font-semibold sm:text-base">
                   Training Session
@@ -441,8 +441,8 @@ export function ContactSection({
                   className="w-full border border-white/25 bg-black px-4 py-3 text-sm leading-relaxed text-white placeholder:text-neutral-600 focus:border-white"
                   placeholder={
                     activeTab === "workshop"
-                      ? "Share your institution details, target student group and offline training session requirements..."
-                      : "Describe your project, visual goals and relevant context..."
+                      ? "College name, department or group, and which session you're interested in..."
+                      : "Tell us what you need designed and any timeline you have in mind..."
                   }
                 />
                 {fieldErrors.description?.[0] ? (

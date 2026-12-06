@@ -50,27 +50,25 @@ export const CONFIRMED_WEBSITE_CONTENT: WebsiteContentMap = {
   },
   work: {
     eyebrow: "Selected Work",
-    heading: "Work Shaped with Purpose",
-    description:
-      "Selected posters, flyers and offline training session documentation.",
+    heading: "Recent Work",
+    description: "Posters, flyers and offline training sessions.",
   },
   services: {
     eyebrow: "Design Services",
     heading: "Disciplines",
     description:
-      "Six focused design disciplines for businesses, institutions and individuals — scoped via enquiry.",
+      "Six core design disciplines for brands, colleges and individuals.",
   },
   workshops: {
     eyebrow: "Skill Development",
     heading: "Offline Training Sessions",
-    description:
-      "Hands-on, in-person training sessions delivered at college campuses.",
-    cta_label: "Enquire for a Training Session",
+    description: "In-person, hands-on sessions conducted on campus.",
+    cta_label: "Book a Training Session",
   },
   about: {
     eyebrow: "About Kalaa.png",
-    heading: "Independent. Intentional.",
-    body: "Established on 20 July 2026 as a sole proprietorship, Kalaa.png brings graphic design practice and offline training sessions together under one unified studio.",
+    heading: "Independent Design & Training Studio",
+    body: "Started on 20 July 2026 as a sole proprietorship, Kalaa.png brings graphic design practice and on-campus training sessions together under one roof.",
   },
   founder: {
     eyebrow: "Team",
@@ -80,7 +78,7 @@ export const CONFIRMED_WEBSITE_CONTENT: WebsiteContentMap = {
     eyebrow: "Enquiries",
     heading: "Let's work together.",
     description:
-      "Submit a design project or training session enquiry below, or reach us directly.",
+      "Start a project or enquire about a campus training session below.",
   },
 };
 
@@ -91,9 +89,9 @@ export const CONFIRMED_DESIGN_SERVICES: DesignService[] = [
     replaces_id: null,
     service_number: "01",
     title: "Brand Identity Design",
-    summary: "Cohesive visual identities built for clarity and recognition.",
+    summary: "Visual identity systems designed for consistency and clarity.",
     details:
-      "Unified visual systems across print and digital touchpoints. Scoped via enquiry.",
+      "Unified visual identities built to stay consistent across print and digital.",
     display_order: 1,
     is_enabled: true,
     status: "published",
@@ -105,9 +103,9 @@ export const CONFIRMED_DESIGN_SERVICES: DesignService[] = [
     replaces_id: null,
     service_number: "02",
     title: "Logo Design",
-    summary: "Distinctive visual representations of brands.",
+    summary: "Original marks and wordmarks for new and growing brands.",
     details:
-      "Original marks and wordmarks crafted for print and digital use. Scoped via enquiry.",
+      "Distinctive visual marks and wordmarks made to work cleanly at every size.",
     display_order: 2,
     is_enabled: true,
     status: "published",
@@ -119,9 +117,9 @@ export const CONFIRMED_DESIGN_SERVICES: DesignService[] = [
     replaces_id: null,
     service_number: "03",
     title: "Social Media Design",
-    summary: "Visual content crafted for social platforms.",
+    summary: "Visual posts and graphics tailored for social feeds.",
     details:
-      "Cohesive graphics for announcements, launches and visual feeds. Scoped via enquiry.",
+      "Clean, scroll-ready graphics shaped around your brand voice and announcements.",
     display_order: 3,
     is_enabled: true,
     status: "published",
@@ -133,9 +131,9 @@ export const CONFIRMED_DESIGN_SERVICES: DesignService[] = [
     replaces_id: null,
     service_number: "04",
     title: "Poster and Flyer Design",
-    summary: "Promotional, informational and event visual communication.",
+    summary: "Print and digital layouts for events, launches and promotions.",
     details:
-      "Strong typographic hierarchy and layout for events and announcements. Scoped via enquiry.",
+      "Bold typographic posters and flyers built to stand out on campus walls and feeds.",
     display_order: 4,
     is_enabled: true,
     status: "published",
@@ -147,9 +145,9 @@ export const CONFIRMED_DESIGN_SERVICES: DesignService[] = [
     replaces_id: null,
     service_number: "05",
     title: "Digital Marketing",
-    summary: "Digital marketing as a confirmed studio service.",
+    summary: "Digital marketing support for brands and launches.",
     details:
-      "Share your goals through the project enquiry form to discuss scope.",
+      "Digital marketing aligned with your brand identity. Reach out to discuss your goals.",
     display_order: 5,
     is_enabled: true,
     status: "published",
@@ -161,9 +159,9 @@ export const CONFIRMED_DESIGN_SERVICES: DesignService[] = [
     service_number: "06",
     replaces_id: null,
     title: "UI/UX Design",
-    summary: "Thoughtful user interfaces and user experiences.",
+    summary: "Clear, intuitive interface and user experience design.",
     details:
-      "Interface structure, visual hierarchy and user flow design. Scoped via enquiry.",
+      "Screen structure, user flows and visual hierarchy focused on ease of use.",
     display_order: 6,
     is_enabled: true,
     status: "published",
@@ -178,8 +176,7 @@ export const CONFIRMED_TRAINING_PROGRAMMES: TrainingProgramme[] = [
     replaces_id: null,
     title: "Graphic Design Workshops",
     delivery_mode: "Offline Training Session",
-    description:
-      "In-person graphic design training sessions for college campuses and student cohorts.",
+    description: "In-person graphic design sessions for college students.",
     display_order: 1,
     is_visible: true,
     status: "published",
@@ -192,7 +189,7 @@ export const CONFIRMED_TRAINING_PROGRAMMES: TrainingProgramme[] = [
     title: "UI/UX Design Workshops",
     delivery_mode: "Offline Training Session",
     description:
-      "In-person UI/UX training sessions covering interface principles and user thinking.",
+      "In-person UI/UX sessions covering interface fundamentals and user thinking.",
     display_order: 2,
     is_visible: true,
     status: "published",
@@ -204,8 +201,7 @@ export const CONFIRMED_TRAINING_PROGRAMMES: TrainingProgramme[] = [
     replaces_id: null,
     title: "Figma Training",
     delivery_mode: "Offline Training Session",
-    description:
-      "Hands-on offline Figma training tailored for student training sessions.",
+    description: "Hands-on offline Figma training conducted on campus.",
     display_order: 3,
     is_visible: true,
     status: "published",
@@ -218,7 +214,7 @@ export const CONFIRMED_TRAINING_PROGRAMMES: TrainingProgramme[] = [
     title: "Canva Training",
     delivery_mode: "Offline Training Session",
     description:
-      "Hands-on offline Canva training for students and institutional groups.",
+      "Practical offline Canva training for students and college teams.",
     display_order: 4,
     is_visible: true,
     status: "published",

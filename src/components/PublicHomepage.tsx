@@ -54,7 +54,10 @@ export function PublicHomepage({ data }: { data: PublicSitePayload }) {
 
   const marqueeItems = [
     data.settings.tagline.toUpperCase(),
-    ...data.services.map((s) => s.title.toUpperCase()),
+    "BRAND IDENTITY",
+    "LOGO DESIGN",
+    "POSTER & FLYER",
+    "UI/UX DESIGN",
     "OFFLINE TRAINING SESSIONS",
   ];
 
@@ -78,7 +81,7 @@ export function PublicHomepage({ data }: { data: PublicSitePayload }) {
         />
 
         <main id="main-content">
-          <div className="flex min-h-[calc(100svh-70px)] flex-col justify-between sm:min-h-[calc(100svh-82px)]">
+          <div className="flex min-h-[calc(100svh-102px)] flex-col justify-between md:min-h-[calc(100svh-82px)]">
             <HeroSection hero={data.content.hero} settings={data.settings} />
             <MarqueeStrip items={marqueeItems} />
           </div>

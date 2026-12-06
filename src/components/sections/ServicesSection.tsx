@@ -27,7 +27,7 @@ export function ServicesSection({
       <div className="mx-auto max-w-[1440px]">
         <div
           data-scroll-reveal
-          className="mb-8 grid gap-4 sm:mb-14 sm:gap-6 lg:grid-cols-12 lg:items-end"
+          className="mb-8 grid gap-4 sm:mb-14 sm:gap-6 lg:grid-cols-12 lg:items-start lg:gap-12"
         >
           <div className="lg:col-span-5">
             <p className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.2em] text-neutral-400 sm:mb-3">
@@ -102,7 +102,6 @@ export function ServicesSection({
                     <button
                       type="button"
                       onClick={() => onEnquireService(service.title)}
-                      data-cursor="ENQUIRE"
                       className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-between gap-2 border border-white px-4 py-2.5 font-mono-meta text-[11px] uppercase tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-black sm:w-auto sm:justify-center sm:px-5 sm:tracking-[0.14em]"
                     >
                       <span>Enquire for {service.title}</span>

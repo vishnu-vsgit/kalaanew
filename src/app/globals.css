@@ -110,6 +110,15 @@
   top: 16px;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Portfolio & workshop image hover without distorting original artwork colours */
 .media-frame img {
   transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);

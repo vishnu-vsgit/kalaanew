@@ -37,10 +37,10 @@ export function WorkSection({ copy, projects }: WorkSectionProps) {
       <div className="mx-auto max-w-[1440px]">
         <div
           data-scroll-reveal
-          className="mb-8 flex flex-col justify-between gap-5 sm:mb-12 lg:flex-row lg:items-end"
+          className="mb-8 grid gap-5 sm:mb-12 lg:grid-cols-12 lg:items-end lg:gap-12"
         >
-          <div>
-            <p className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.2em] text-neutral-400 sm:mb-4">
+          <div className="lg:col-span-5">
+            <p className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.2em] text-neutral-400 sm:mb-3">
               {copy.eyebrow}
             </p>
             <h2 className="font-display section-heading font-semibold text-white">
@@ -51,7 +51,7 @@ export function WorkSection({ copy, projects }: WorkSectionProps) {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap gap-2 lg:col-span-7"
           >
             {categories.map((cat) => {
               const active = selectedCategory === cat.value;

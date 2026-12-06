@@ -11,143 +11,115 @@ export function FooterSection({ settings }: FooterSectionProps) {
   const cleanWhatsapp = settings.whatsapp.replace(/[^\d]/g, "");
 
   return (
-    <footer className="editorial-rule bg-black px-4 pb-8 pt-12 text-white sm:px-8 sm:pb-10 sm:pt-20 lg:px-10">
+    <footer className="editorial-rule bg-black px-4 pb-8 pt-12 text-white sm:px-8 sm:pb-10 sm:pt-16 lg:px-10">
       <div className="mx-auto max-w-[1440px]">
-        <div className="grid grid-cols-2 gap-x-5 gap-y-8 pb-10 sm:pb-12 lg:grid-cols-4 lg:gap-10">
-          <div className="col-span-2 sm:col-span-1">
-            <p className="font-mono-meta mb-3 text-[10px] uppercase tracking-[0.18em] text-neutral-500">
-              Studio
-            </p>
-            <p className="text-sm font-medium text-white">
-              {settings.legal_name}
-            </p>
-            <p className="mt-1 text-xs text-neutral-400">
-              {settings.business_description}
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-neutral-400">
+        <div
+          data-footer-reveal
+          className="grid gap-8 pb-10 lg:grid-cols-12 lg:items-start lg:gap-12"
+        >
+          {/* Left 5 columns — matches About, Team, and Contact left axis */}
+          <div className="space-y-4 lg:col-span-5">
+            {settings.official_logo_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={settings.official_logo_url}
+                alt={settings.official_logo_alt || `${settings.brand_name} logo`}
+                className="max-h-14 w-auto object-contain sm:max-h-20"
+              />
+            ) : (
+              <p className="font-display footer-wordmark font-semibold tracking-tight text-white">
+                {settings.brand_name}
+              </p>
+            )}
+            <p className="max-w-sm text-xs leading-relaxed text-neutral-400">
               {settings.address}
             </p>
           </div>
 
-          <div>
-            <p className="font-mono-meta mb-3 text-[10px] uppercase tracking-[0.18em] text-neutral-500">
-              Contact
-            </p>
-            <ul className="space-y-2 text-sm">
-              <li>
+          {/* Right 7 columns — cleanly left-aligned on the exact col-span-7 guide */}
+          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
+            <div className="space-y-2.5 text-sm">
+              <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                Connect
+              </p>
+              <div className="flex flex-col gap-1.5 text-neutral-200">
                 <a
                   href={`mailto:${settings.email}`}
-                  className="text-neutral-200 transition-colors hover:text-white"
+                  className="w-fit transition-colors hover:text-white"
                 >
                   {settings.email}
                 </a>
-              </li>
-              <li>
                 <a
                   href={`tel:${cleanPhone}`}
-                  className="text-neutral-200 transition-colors hover:text-white"
+                  className="w-fit transition-colors hover:text-white"
                 >
                   {settings.phone}
                 </a>
-              </li>
-              <li>
-                <a
-                  href={`https://wa.me/${cleanWhatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-200 transition-colors hover:text-white"
-                >
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a
-                  href={settings.instagram_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-200 transition-colors hover:text-white"
-                >
-                  Instagram
-                </a>
-              </li>
-            </ul>
-          </div>
+                <div className="flex items-center gap-4 pt-1 text-xs text-neutral-300">
+                  <a
+                    href={`https://wa.me/${cleanWhatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 transition-colors hover:text-white"
+                  >
+                    WhatsApp
+                  </a>
+                  <a
+                    href={settings.instagram_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 transition-colors hover:text-white"
+                  >
+                    Instagram
+                  </a>
+                </div>
+              </div>
+            </div>
 
-          <div className="col-span-2 sm:col-span-1">
-            <p className="font-mono-meta mb-3 text-[10px] uppercase tracking-[0.18em] text-neutral-500">
-              Business Registrations
-            </p>
-            <ul className="space-y-3 text-xs text-neutral-300">
-              {settings.gst_registered ? (
-                <li>
-                  <span className="block text-white">GST Registered</span>
-                  <span className="font-mono-meta text-neutral-400">
-                    GSTIN: {settings.gstin}
-                  </span>
-                </li>
-              ) : null}
-              {settings.udyam_registered ? (
-                <li>
-                  <span className="block text-white">
-                    Udyam / MSME Registered
-                  </span>
-                  <span className="font-mono-meta text-neutral-400">
-                    Udyam Registration Number: {settings.udyam_number}
-                  </span>
-                </li>
-              ) : null}
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-mono-meta mb-3 text-[10px] uppercase tracking-[0.18em] text-neutral-500">
-              Legal
-            </p>
-            <ul className="space-y-2 text-sm">
-              <li>
+            <div className="space-y-2.5">
+              <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                Registrations
+              </p>
+              <div className="space-y-1.5 font-mono-meta text-xs text-neutral-300">
+                {settings.gst_registered ? (
+                  <p className="whitespace-nowrap">
+                    <span className="text-neutral-500">GST :</span>{" "}
+                    {settings.gstin}
+                  </p>
+                ) : null}
+                {settings.udyam_registered ? (
+                  <p className="whitespace-nowrap">
+                    <span className="text-neutral-500">UDYAM ID :</span>{" "}
+                    {settings.udyam_number}
+                  </p>
+                ) : null}
+              </div>
+              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-neutral-300">
                 <Link
                   href="/privacy-policy"
-                  className="text-neutral-300 underline underline-offset-4 transition-colors hover:text-white"
+                  className="underline underline-offset-4 transition-colors hover:text-white"
                 >
                   Privacy Policy
                 </Link>
-              </li>
-              <li>
                 <Link
                   href="/terms-and-conditions"
-                  className="text-neutral-300 underline underline-offset-4 transition-colors hover:text-white"
+                  className="underline underline-offset-4 transition-colors hover:text-white"
                 >
                   Terms &amp; Conditions
                 </Link>
-              </li>
-            </ul>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Oversized Footer Reveal */}
-        <div
-          data-footer-reveal
-          className="border-t border-white/15 pb-4 pt-10"
-        >
-          {settings.official_logo_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={settings.official_logo_url}
-              alt={settings.official_logo_alt || `${settings.brand_name} logo`}
-              className="max-h-20 w-auto object-contain sm:max-h-28 lg:max-h-40"
-            />
-          ) : (
-            <p className="font-display footer-wordmark font-semibold tracking-tight text-white">
-              {settings.brand_name}
-            </p>
-          )}
-        </div>
-
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 font-mono-meta text-[11px] uppercase tracking-[0.14em] text-neutral-500 sm:flex-row sm:items-center">
-          <p>
-            &copy; {currentYear} {settings.legal_name}. All rights reserved.
+        {/* Bottom Copyright Bar aligned on the exact same 12-col grid */}
+        <div className="grid gap-3 border-t border-white/15 pt-5 font-mono-meta text-[11px] uppercase tracking-[0.12em] text-neutral-500 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <p className="lg:col-span-5">
+            &copy; {currentYear} {settings.legal_name}.
           </p>
-          <p>{settings.tagline}</p>
+          <p className="hidden text-neutral-500 sm:block lg:col-span-7">
+            {settings.tagline}
+          </p>
         </div>
       </div>
     </footer>
