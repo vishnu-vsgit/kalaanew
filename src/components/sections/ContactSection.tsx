@@ -1,0 +1,519 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
+import type {
+  DesignService,
+  EnquiryType,
+  SectionCopy,
+  SiteSettings,
+  TrainingProgramme,
+} from "@/types/cms";
+
+interface ContactSectionProps {
+  copy: SectionCopy;
+  settings: SiteSettings;
+  services: DesignService[];
+  programmes: TrainingProgramme[];
+  activeTab: EnquiryType;
+  onTabChange: (tab: EnquiryType) => void;
+  preselectedService: string;
+  preselectedProgramme: string;
+}
+
+interface FormState {
+  full_name: string;
+  email: string;
+  phone: string;
+  selected_item: string;
+  description: string;
+  referral_source: string;
+  website_url: string; // honeypot
+}
+
+export function ContactSection({
+  copy,
+  settings,
+  services,
+  programmes,
+  activeTab,
+  onTabChange,
+  preselectedService,
+  preselectedProgramme,
+}: ContactSectionProps) {
+  const defaultOption =
+    activeTab === "workshop"
+      ? preselectedProgramme || programmes[0]?.title || ""
+      : preselectedService || services[0]?.title || "";
+
+  const [form, setForm] = useState<FormState>({
+    full_name: "",
+    email: "",
+    phone: "",
+    selected_item: defaultOption,
+    description: "",
+    referral_source: "",
+    website_url: "",
+  });
+
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState<{
+    type: "success" | "partial" | "error";
+    message: string;
+  } | null>(null);
+
+  useEffect(() => {
+    setForm((prev) => ({
+      ...prev,
+      selected_item:
+        activeTab === "workshop"
+          ? preselectedProgramme || programmes[0]?.title || ""
+          : preselectedService || services[0]?.title || "",
+    }));
+    setFieldErrors({});
+    setSubmitResult(null);
+  }, [activeTab, preselectedService, preselectedProgramme, services, programmes]);
+
+  const options =
+    activeTab === "workshop"
+      ? programmes.map((p) => p.title)
+      : services.map((s) => s.title);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setFieldErrors({});
+    setSubmitResult(null);
+
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          enquiry_type: activeTab,
+          ...form,
+        }),
+      });
+
+      const data = (await response.json()) as {
+        ok?: boolean;
+        emailDelivered?: boolean;
+        message?: string;
+        error?: string;
+        fieldErrors?: Record<string, string[]>;
+      };
+
+      if (!response.ok || !data.ok) {
+        if (data.fieldErrors) setFieldErrors(data.fieldErrors);
+        setSubmitResult({
+          type: "error",
+          message:
+            data.error ||
+            "Your enquiry could not be submitted. Please check your entries or contact us directly.",
+        });
+        return;
+      }
+
+      setSubmitResult({
+        type: data.emailDelivered ? "success" : "partial",
+        message:
+          data.message ||
+          "Your enquiry has been recorded. Thank you for reaching out.",
+      });
+
+      setForm({
+        full_name: "",
+        email: "",
+        phone: "",
+        selected_item: options[0] ?? "",
+        description: "",
+        referral_source: "",
+        website_url: "",
+      });
+    } catch {
+      setSubmitResult({
+        type: "error",
+        message:
+          "A network error prevented your submission. Please try again or email vishnu@kalaa.systems.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const cleanPhone = settings.phone.replace(/\s+/g, "");
+  const cleanWhatsapp = settings.whatsapp.replace(/[^\d]/g, "");
+
+  return (
+    <section
+      id="contact"
+      className="editorial-rule bg-black px-4 py-16 sm:px-8 sm:py-24 lg:px-10"
+    >
+      <div className="mx-auto max-w-[1440px]">
+        <div
+          data-scroll-reveal
+          className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-12 lg:items-end"
+        >
+          <div className="lg:col-span-5">
+            <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.2em] text-neutral-400">
+              {copy.eyebrow}
+            </p>
+            <h2 className="font-display section-heading font-semibold text-white">
+              {copy.heading}
+            </h2>
+          </div>
+          {copy.description ? (
+            <p className="max-w-xl text-sm leading-relaxed text-neutral-300 sm:text-base lg:col-span-7">
+              {copy.description}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left column: Direct contact channels (stretches cleanly to match form height) */}
+          <div className="lg:col-span-5">
+            <div className="flex h-full flex-col justify-between gap-6 border border-white/15 bg-neutral-950/50 p-6 sm:p-8">
+              <div className="border-b border-white/10 pb-6">
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                  Email
+                </p>
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="mt-2 inline-flex min-h-[44px] items-center break-all text-base font-medium text-white underline underline-offset-4 transition-opacity hover:opacity-75 sm:text-lg"
+                >
+                  {settings.email}
+                </a>
+              </div>
+
+              <div className="border-b border-white/10 pb-6">
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                  Telephone &amp; WhatsApp
+                </p>
+                <div className="mt-2 flex flex-col gap-3">
+                  <a
+                    href={`tel:${cleanPhone}`}
+                    className="inline-flex min-h-[44px] items-center text-base font-medium text-white transition-opacity hover:opacity-75 sm:text-lg"
+                  >
+                    {settings.phone}
+                  </a>
+                  <a
+                    href={`https://wa.me/${cleanWhatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] w-fit items-center gap-2 border border-white/30 px-4 py-2 font-mono-meta text-[11px] uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-black"
+                  >
+                    <span>Message on WhatsApp</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="border-b border-white/10 pb-6">
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                  Instagram
+                </p>
+                <a
+                  href={settings.instagram_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm text-white underline underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  <span>@kalaaa_png</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div>
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                  Studio Address
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-300">
+                  {settings.address}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right column: Dual Enquiry Form */}
+          <div className="flex flex-col lg:col-span-7">
+            <div
+              role="tablist"
+              aria-label="Enquiry type"
+              className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "project"}
+                onClick={() => onTabChange("project")}
+                className={`min-h-[52px] border px-5 py-3 text-left transition-colors ${
+                  activeTab === "project"
+                    ? "border-white bg-white text-black"
+                    : "border-white/25 bg-black text-white hover:border-white"
+                }`}
+              >
+                <span className="font-mono-meta block text-[10px] uppercase tracking-[0.16em] opacity-70">
+                  01 — Design Studio
+                </span>
+                <span className="font-display text-base font-semibold">
+                  Design Project Enquiry
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "workshop"}
+                onClick={() => onTabChange("workshop")}
+                className={`min-h-[52px] border px-5 py-3 text-left transition-colors ${
+                  activeTab === "workshop"
+                    ? "border-white bg-white text-black"
+                    : "border-white/25 bg-black text-white hover:border-white"
+                }`}
+              >
+                <span className="font-mono-meta block text-[10px] uppercase tracking-[0.16em] opacity-70">
+                  02 — Offline Skill Development
+                </span>
+                <span className="font-display text-base font-semibold">
+                  Training Session Enquiry
+                </span>
+              </button>
+            </div>
+
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="flex-1 space-y-5 border border-white/15 bg-neutral-950 p-6 sm:p-8"
+            >
+              {/* Honeypot anti-spam field — hidden from humans & screen readers */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="website_url">Website</label>
+                <input
+                  id="website_url"
+                  name="website_url"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website_url}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, website_url: e.target.value }))
+                  }
+                />
+              </div>
+
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="enquiry-full-name"
+                    className="font-mono-meta mb-2 block text-[11px] uppercase tracking-[0.14em] text-neutral-300"
+                  >
+                    Full Name *
+                  </label>
+                  <input
+                    id="enquiry-full-name"
+                    name="full_name"
+                    type="text"
+                    required
+                    maxLength={120}
+                    value={form.full_name}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, full_name: e.target.value }))
+                    }
+                    className="min-h-[48px] w-full border border-white/25 bg-black px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-white"
+                    placeholder="Your full name"
+                  />
+                  {fieldErrors.full_name?.[0] ? (
+                    <p className="mt-1.5 text-xs text-red-400" role="alert">
+                      {fieldErrors.full_name[0]}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="enquiry-email"
+                    className="font-mono-meta mb-2 block text-[11px] uppercase tracking-[0.14em] text-neutral-300"
+                  >
+                    Email Address *
+                  </label>
+                  <input
+                    id="enquiry-email"
+                    name="email"
+                    type="email"
+                    required
+                    maxLength={254}
+                    value={form.email}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, email: e.target.value }))
+                    }
+                    className="min-h-[48px] w-full border border-white/25 bg-black px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-white"
+                    placeholder="you@example.com"
+                  />
+                  {fieldErrors.email?.[0] ? (
+                    <p className="mt-1.5 text-xs text-red-400" role="alert">
+                      {fieldErrors.email[0]}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="enquiry-phone"
+                    className="font-mono-meta mb-2 block text-[11px] uppercase tracking-[0.14em] text-neutral-300"
+                  >
+                    Phone Number *
+                  </label>
+                  <input
+                    id="enquiry-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    maxLength={25}
+                    value={form.phone}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, phone: e.target.value }))
+                    }
+                    className="min-h-[48px] w-full border border-white/25 bg-black px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-white"
+                    placeholder="+91 ..."
+                  />
+                  {fieldErrors.phone?.[0] ? (
+                    <p className="mt-1.5 text-xs text-red-400" role="alert">
+                      {fieldErrors.phone[0]}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="enquiry-selected-item"
+                    className="font-mono-meta mb-2 block text-[11px] uppercase tracking-[0.14em] text-neutral-300"
+                  >
+                    {activeTab === "workshop"
+                      ? "Training Programme *"
+                      : "Required Service *"}
+                  </label>
+                  <select
+                    id="enquiry-selected-item"
+                    name="selected_item"
+                    required
+                    value={form.selected_item}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, selected_item: e.target.value }))
+                    }
+                    className="min-h-[48px] w-full border border-white/25 bg-black px-4 py-3 text-sm text-white focus:border-white"
+                  >
+                    {options.map((opt) => (
+                      <option key={opt} value={opt} className="bg-black text-white">
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                  {fieldErrors.selected_item?.[0] ? (
+                    <p className="mt-1.5 text-xs text-red-400" role="alert">
+                      {fieldErrors.selected_item[0]}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="enquiry-description"
+                  className="font-mono-meta mb-2 block text-[11px] uppercase tracking-[0.14em] text-neutral-300"
+                >
+                  {activeTab === "workshop"
+                    ? "Training Session Details *"
+                    : "Project Description *"}
+                </label>
+                <textarea
+                  id="enquiry-description"
+                  name="description"
+                  required
+                  rows={4}
+                  maxLength={4000}
+                  value={form.description}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, description: e.target.value }))
+                  }
+                  className="w-full border border-white/25 bg-black px-4 py-3 text-sm leading-relaxed text-white placeholder:text-neutral-600 focus:border-white"
+                  placeholder={
+                    activeTab === "workshop"
+                      ? "Share your institution details, target student group and offline training session requirements..."
+                      : "Describe your project, visual goals and relevant context..."
+                  }
+                />
+                {fieldErrors.description?.[0] ? (
+                  <p className="mt-1.5 text-xs text-red-400" role="alert">
+                    {fieldErrors.description[0]}
+                  </p>
+                ) : null}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="enquiry-referral"
+                  className="font-mono-meta mb-2 block text-[11px] uppercase tracking-[0.14em] text-neutral-300"
+                >
+                  How did you hear about us?
+                </label>
+                <input
+                  id="enquiry-referral"
+                  name="referral_source"
+                  type="text"
+                  maxLength={300}
+                  value={form.referral_source}
+                  onChange={(e) =>
+                    setForm((p) => ({ ...p, referral_source: e.target.value }))
+                  }
+                  className="min-h-[48px] w-full border border-white/25 bg-black px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-white"
+                  placeholder="Optional"
+                />
+              </div>
+
+              {submitResult ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`flex items-start gap-3 border p-4 text-sm ${
+                    submitResult.type === "error"
+                      ? "border-red-500/50 bg-red-950/30 text-red-200"
+                      : submitResult.type === "partial"
+                        ? "border-amber-400/50 bg-amber-950/30 text-amber-100"
+                        : "border-white/40 bg-black text-white"
+                  }`}
+                >
+                  {submitResult.type === "error" ? (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  ) : (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                  )}
+                  <p>{submitResult.message}</p>
+                </div>
+              ) : null}
+
+              <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
+                <p className="text-xs text-neutral-400">
+                  Direct to {settings.email}
+                </p>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center whitespace-nowrap bg-white px-7 py-3 font-mono-meta text-xs font-medium uppercase tracking-[0.14em] text-black transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                >
+                  {submitting
+                    ? "Submitting..."
+                    : activeTab === "workshop"
+                      ? "Send Training Session Enquiry"
+                      : "Send Project Enquiry"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
