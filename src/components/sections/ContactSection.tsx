@@ -148,15 +148,15 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="editorial-rule bg-black px-4 py-16 sm:px-8 sm:py-24 lg:px-10"
+      className="editorial-rule bg-black px-4 py-12 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px]">
         <div
           data-scroll-reveal
-          className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-12 lg:items-end"
+          className="mb-8 grid gap-4 sm:mb-14 sm:gap-6 lg:grid-cols-12 lg:items-end"
         >
           <div className="lg:col-span-5">
-            <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.2em] text-neutral-400">
+            <p className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.2em] text-neutral-400 sm:mb-3">
               {copy.eyebrow}
             </p>
             <h2 className="font-display section-heading font-semibold text-white">
@@ -170,30 +170,30 @@ export function ContactSection({
           ) : null}
         </div>
 
-        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left column: Direct contact channels (stretches cleanly to match form height) */}
-          <div className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between gap-6 border border-white/15 bg-neutral-950/50 p-6 sm:p-8">
-              <div className="border-b border-white/10 pb-6">
+        <div className="grid items-stretch gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Direct contact channels: sits below the form on mobile, left column on desktop */}
+          <div className="order-2 lg:order-1 lg:col-span-5">
+            <div className="grid h-full grid-cols-1 gap-5 border border-white/15 bg-neutral-950/50 p-5 sm:grid-cols-2 sm:p-8 lg:flex lg:flex-col lg:justify-between lg:gap-6">
+              <div className="border-b border-white/10 pb-5 sm:border-b-0 sm:pb-0 lg:border-b lg:pb-6">
                 <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
                   Email
                 </p>
                 <a
                   href={`mailto:${settings.email}`}
-                  className="mt-2 inline-flex min-h-[44px] items-center break-all text-base font-medium text-white underline underline-offset-4 transition-opacity hover:opacity-75 sm:text-lg"
+                  className="mt-1.5 inline-flex min-h-[40px] items-center break-all text-base font-medium text-white underline underline-offset-4 transition-opacity hover:opacity-75 sm:text-lg"
                 >
                   {settings.email}
                 </a>
               </div>
 
-              <div className="border-b border-white/10 pb-6">
+              <div className="border-b border-white/10 pb-5 sm:border-b-0 sm:pb-0 lg:border-b lg:pb-6">
                 <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
                   Telephone &amp; WhatsApp
                 </p>
-                <div className="mt-2 flex flex-col gap-3">
+                <div className="mt-1.5 flex flex-col gap-2.5">
                   <a
                     href={`tel:${cleanPhone}`}
-                    className="inline-flex min-h-[44px] items-center text-base font-medium text-white transition-opacity hover:opacity-75 sm:text-lg"
+                    className="inline-flex min-h-[40px] items-center text-base font-medium text-white transition-opacity hover:opacity-75 sm:text-lg"
                   >
                     {settings.phone}
                   </a>
@@ -201,7 +201,7 @@ export function ContactSection({
                     href={`https://wa.me/${cleanWhatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] w-fit items-center gap-2 border border-white/30 px-4 py-2 font-mono-meta text-[11px] uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-black"
+                    className="inline-flex min-h-[42px] w-fit items-center gap-2 border border-white/30 px-4 py-2 font-mono-meta text-[10px] uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-black sm:text-[11px]"
                   >
                     <span>Message on WhatsApp</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -209,7 +209,7 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="border-b border-white/10 pb-6">
+              <div className="border-b border-white/10 pb-5 sm:border-b-0 sm:pb-0 lg:border-b lg:pb-6">
                 <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
                   Instagram
                 </p>
@@ -217,7 +217,7 @@ export function ContactSection({
                   href={settings.instagram_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm text-white underline underline-offset-4 transition-opacity hover:opacity-75"
+                  className="mt-1.5 inline-flex min-h-[40px] items-center gap-2 text-sm text-white underline underline-offset-4 transition-opacity hover:opacity-75"
                 >
                   <span>@kalaaa_png</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -228,36 +228,36 @@ export function ContactSection({
                 <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
                   Studio Address
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-300">
+                <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
                   {settings.address}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right column: Dual Enquiry Form */}
-          <div className="flex flex-col lg:col-span-7">
+          {/* Dual Enquiry Form: first on mobile, right column on desktop */}
+          <div className="order-1 flex flex-col lg:order-2 lg:col-span-7">
             <div
               role="tablist"
               aria-label="Enquiry type"
-              className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2"
+              className="mb-3 grid grid-cols-2 gap-2 sm:mb-4 sm:gap-3"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "project"}
                 onClick={() => onTabChange("project")}
-                className={`min-h-[52px] border px-5 py-3 text-left transition-colors ${
+                className={`min-h-[52px] border px-3 py-2.5 text-left transition-colors sm:px-5 sm:py-3 ${
                   activeTab === "project"
                     ? "border-white bg-white text-black"
                     : "border-white/25 bg-black text-white hover:border-white"
                 }`}
               >
-                <span className="font-mono-meta block text-[10px] uppercase tracking-[0.16em] opacity-70">
-                  01 — Design Studio
+                <span className="font-mono-meta block text-[9px] uppercase tracking-[0.14em] opacity-70 sm:text-[10px] sm:tracking-[0.16em]">
+                  01 — Studio
                 </span>
-                <span className="font-display text-base font-semibold">
-                  Design Project Enquiry
+                <span className="font-display text-xs font-semibold sm:text-base">
+                  Design Project
                 </span>
               </button>
 
@@ -266,17 +266,17 @@ export function ContactSection({
                 role="tab"
                 aria-selected={activeTab === "workshop"}
                 onClick={() => onTabChange("workshop")}
-                className={`min-h-[52px] border px-5 py-3 text-left transition-colors ${
+                className={`min-h-[52px] border px-3 py-2.5 text-left transition-colors sm:px-5 sm:py-3 ${
                   activeTab === "workshop"
                     ? "border-white bg-white text-black"
                     : "border-white/25 bg-black text-white hover:border-white"
                 }`}
               >
-                <span className="font-mono-meta block text-[10px] uppercase tracking-[0.16em] opacity-70">
-                  02 — Offline Skill Development
+                <span className="font-mono-meta block text-[9px] uppercase tracking-[0.14em] opacity-70 sm:text-[10px] sm:tracking-[0.16em]">
+                  02 — Offline
                 </span>
-                <span className="font-display text-base font-semibold">
-                  Training Session Enquiry
+                <span className="font-display text-xs font-semibold sm:text-base">
+                  Training Session
                 </span>
               </button>
             </div>
@@ -284,7 +284,7 @@ export function ContactSection({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="flex-1 space-y-5 border border-white/15 bg-neutral-950 p-6 sm:p-8"
+              className="flex-1 space-y-4 border border-white/15 bg-neutral-950 p-4 sm:space-y-5 sm:p-8"
             >
               {/* Honeypot anti-spam field — hidden from humans & screen readers */}
               <div className="hidden" aria-hidden="true">
@@ -302,7 +302,7 @@ export function ContactSection({
                 />
               </div>
 
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
                 <div>
                   <label
                     htmlFor="enquiry-full-name"
@@ -358,7 +358,7 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
                 <div>
                   <label
                     htmlFor="enquiry-phone"

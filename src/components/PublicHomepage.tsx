@@ -78,7 +78,7 @@ export function PublicHomepage({ data }: { data: PublicSitePayload }) {
         />
 
         <main id="main-content">
-          <div className="flex min-h-[calc(100svh-82px)] flex-col justify-between">
+          <div className="flex min-h-[calc(100svh-70px)] flex-col justify-between sm:min-h-[calc(100svh-82px)]">
             <HeroSection hero={data.content.hero} settings={data.settings} />
             <MarqueeStrip items={marqueeItems} />
           </div>

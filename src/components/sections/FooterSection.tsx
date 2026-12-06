@@ -11,10 +11,10 @@ export function FooterSection({ settings }: FooterSectionProps) {
   const cleanWhatsapp = settings.whatsapp.replace(/[^\d]/g, "");
 
   return (
-    <footer className="editorial-rule bg-black px-4 pb-10 pt-16 text-white sm:px-8 sm:pt-20 lg:px-10">
+    <footer className="editorial-rule bg-black px-4 pb-8 pt-12 text-white sm:px-8 sm:pb-10 sm:pt-20 lg:px-10">
       <div className="mx-auto max-w-[1440px]">
-        <div className="grid gap-8 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          <div>
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 pb-10 sm:pb-12 lg:grid-cols-4 lg:gap-10">
+          <div className="col-span-2 sm:col-span-1">
             <p className="font-mono-meta mb-3 text-[10px] uppercase tracking-[0.18em] text-neutral-500">
               Studio
             </p>
@@ -73,7 +73,7 @@ export function FooterSection({ settings }: FooterSectionProps) {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <p className="font-mono-meta mb-3 text-[10px] uppercase tracking-[0.18em] text-neutral-500">
               Business Registrations
             </p>
@@ -134,7 +134,7 @@ export function FooterSection({ settings }: FooterSectionProps) {
             <img
               src={settings.official_logo_url}
               alt={settings.official_logo_alt || `${settings.brand_name} logo`}
-              className="max-h-28 w-auto object-contain sm:max-h-40"
+              className="max-h-20 w-auto object-contain sm:max-h-28 lg:max-h-40"
             />
           ) : (
             <p className="font-display footer-wordmark font-semibold tracking-tight text-white">

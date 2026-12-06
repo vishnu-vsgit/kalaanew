@@ -32,15 +32,15 @@ export function WorkSection({ copy, projects }: WorkSectionProps) {
   return (
     <section
       id="work"
-      className="editorial-rule bg-black px-4 py-16 sm:px-8 sm:py-24 lg:px-10"
+      className="editorial-rule bg-black px-4 py-12 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px]">
         <div
           data-scroll-reveal
-          className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 lg:flex-row lg:items-end"
+          className="mb-8 flex flex-col justify-between gap-5 sm:mb-12 lg:flex-row lg:items-end"
         >
           <div>
-            <p className="font-mono-meta mb-4 text-[11px] uppercase tracking-[0.2em] text-neutral-400">
+            <p className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.2em] text-neutral-400 sm:mb-4">
               {copy.eyebrow}
             </p>
             <h2 className="font-display section-heading font-semibold text-white">
@@ -62,7 +62,7 @@ export function WorkSection({ copy, projects }: WorkSectionProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat.value)}
-                  className={`min-h-[44px] border px-4 py-2 font-mono-meta text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                  className={`min-h-[40px] border px-3 py-1.5 font-mono-meta text-[10px] uppercase tracking-[0.12em] transition-colors sm:min-h-[44px] sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.14em] ${
                     active
                       ? "border-white bg-white text-black"
                       : "border-white/25 text-neutral-300 hover:border-white hover:text-white"
@@ -77,7 +77,7 @@ export function WorkSection({ copy, projects }: WorkSectionProps) {
 
         <div
           data-stagger-group
-          className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6"
+          className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6"
         >
           {filtered.map((project) => {
             const cover =

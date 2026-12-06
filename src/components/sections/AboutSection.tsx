@@ -9,11 +9,11 @@ export function AboutSection({ copy, settings }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className="editorial-rule bg-black px-4 py-16 sm:px-8 sm:py-24 lg:px-10"
+      className="editorial-rule bg-black px-4 py-12 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
     >
-      <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto grid max-w-[1440px] gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12">
         <div data-scroll-reveal className="lg:col-span-5">
-          <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.2em] text-neutral-400">
+          <p className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.2em] text-neutral-400 sm:mb-3">
             {copy.eyebrow}
           </p>
           <h2 className="font-display section-heading font-semibold text-white">
@@ -23,13 +23,13 @@ export function AboutSection({ copy, settings }: AboutSectionProps) {
 
         <div
           data-scroll-reveal
-          className="flex flex-col justify-between gap-8 lg:col-span-7"
+          className="flex flex-col justify-between gap-6 sm:gap-8 lg:col-span-7"
         >
-          <p className="text-base leading-relaxed text-neutral-200 sm:text-lg sm:leading-relaxed">
+          <p className="text-sm leading-relaxed text-neutral-200 sm:text-lg sm:leading-relaxed">
             {copy.body}
           </p>
 
-          <dl className="grid grid-cols-1 gap-6 border-t border-white/15 pt-6 sm:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-5 border-t border-white/15 pt-5 sm:grid-cols-3 sm:gap-6 sm:pt-6">
             <div>
               <dt className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
                 Structure
@@ -46,7 +46,7 @@ export function AboutSection({ copy, settings }: AboutSectionProps) {
                 20 July 2026
               </dd>
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <dt className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
                 Audiences
               </dt>

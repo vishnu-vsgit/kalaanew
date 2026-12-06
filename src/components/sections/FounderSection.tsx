@@ -23,15 +23,15 @@ export function FounderSection({
   return (
     <section
       id="founder"
-      className="editorial-rule bg-neutral-950/60 px-4 py-16 sm:px-8 sm:py-24 lg:px-10"
+      className="editorial-rule bg-neutral-950/60 px-4 py-12 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px]">
         <div
           data-scroll-reveal
-          className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12"
+          className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:items-start lg:gap-12"
         >
           <div className="lg:col-span-5">
-            <p className="font-mono-meta mb-3 text-[11px] uppercase tracking-[0.2em] text-neutral-400">
+            <p className="font-mono-meta mb-2.5 text-[11px] uppercase tracking-[0.2em] text-neutral-400 sm:mb-3">
               {copy.eyebrow}
             </p>
             <h2 className="font-display section-heading font-semibold text-white">
@@ -41,13 +41,13 @@ export function FounderSection({
 
           <div
             data-stagger-group
-            className="grid gap-6 sm:grid-cols-2 lg:col-span-7 lg:gap-8"
+            className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:col-span-7 lg:gap-8"
           >
             {people.map((person) => (
               <article
                 key={person.id}
                 data-stagger-item
-                className="border-t border-white/15 pt-6"
+                className="border-t border-white/15 pt-4 sm:pt-6"
               >
                 {person.resolved_photo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -57,10 +57,10 @@ export function FounderSection({
                     className="mb-4 h-24 w-24 border border-white/15 object-cover"
                   />
                 ) : null}
-                <p className="font-mono-meta text-[11px] uppercase tracking-[0.18em] text-neutral-400">
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-400 sm:text-[11px]">
                   {person.role_title}
                 </p>
-                <h3 className="font-display mt-2.5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                <h3 className="font-display mt-1.5 text-2xl font-semibold tracking-tight text-white sm:mt-2.5 sm:text-3xl lg:text-4xl">
                   {person.full_name}
                 </h3>
                 {person.bio ? (

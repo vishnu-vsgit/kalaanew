@@ -54,7 +54,7 @@
 }
 
 .hero-headline {
-  font-size: clamp(1.58rem, 7.2vw, 7rem);
+  font-size: clamp(1.52rem, 7.1vw, 7rem);
   line-height: 1.02;
   letter-spacing: -0.045em;
 }

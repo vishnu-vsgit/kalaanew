@@ -33,7 +33,7 @@ export function SiteHeader({
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-black/90 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 sm:px-8 lg:px-10 lg:py-3.5">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-2.5 sm:px-8 sm:py-3 lg:px-10 lg:py-3.5">
           <a
             href="#home"
             aria-label={`${settings.brand_name} homepage`}
@@ -44,7 +44,7 @@ export function SiteHeader({
               <img
                 src={settings.official_logo_url}
                 alt={settings.official_logo_alt || `${settings.brand_name} logo`}
-                className="h-11 w-auto max-w-[240px] object-contain sm:h-14"
+                className="h-10 w-auto max-w-[200px] object-contain sm:h-12 lg:h-14 lg:max-w-[240px]"
               />
             ) : (
               <span className="font-display text-lg font-semibold tracking-[-0.03em] text-white sm:text-xl">
@@ -82,9 +82,9 @@ export function SiteHeader({
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2.5 border border-white/25 px-3.5 py-2 font-mono-meta text-[11px] uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-black"
+              className="inline-flex min-h-[40px] items-center justify-center gap-2 border border-white/25 px-3 py-2 font-mono-meta text-[10px] uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-black sm:min-h-[44px] sm:px-3.5 sm:text-[11px]"
             >
-              <span className="hidden sm:inline">Menu</span>
+              <span>Menu</span>
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>

@@ -81,7 +81,7 @@ export function NavigationOverlay({
       aria-modal="true"
       aria-label="Site navigation"
       aria-hidden={!open}
-      className={`fixed inset-0 z-[80] flex flex-col justify-between bg-black px-5 py-6 text-white transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] sm:px-10 sm:py-8 ${
+      className={`fixed inset-0 z-[80] flex flex-col justify-between overflow-y-auto bg-black px-4 py-5 text-white transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] sm:px-10 sm:py-8 ${
         open
           ? "pointer-events-auto visible opacity-100"
           : "pointer-events-none invisible opacity-0"
@@ -103,12 +103,12 @@ export function NavigationOverlay({
         </button>
       </div>
 
-      <nav aria-label="Primary navigation" className="my-auto py-8">
-        <ul className="space-y-3 sm:space-y-4">
+      <nav aria-label="Primary navigation" className="my-auto py-5 sm:py-8">
+        <ul className="space-y-2.5 sm:space-y-4">
           {items.map((item, idx) => (
             <li
               key={item.href}
-              className="overflow-hidden border-b border-white/10 pb-3 sm:pb-4"
+              className="overflow-hidden border-b border-white/10 pb-2.5 sm:pb-4"
             >
               <a
                 href={item.href}
@@ -116,15 +116,15 @@ export function NavigationOverlay({
                 style={{
                   transitionDelay: open ? `${idx * 45}ms` : "0ms",
                 }}
-                className={`group flex items-baseline justify-between gap-6 transition-all duration-500 ${
+                className={`group flex items-baseline justify-between gap-4 transition-all duration-500 sm:gap-6 ${
                   open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                 }`}
               >
-                <span className="flex items-baseline gap-4 sm:gap-8">
+                <span className="flex items-baseline gap-3 sm:gap-8">
                   <span className="font-mono-meta text-xs text-neutral-500 transition-colors group-hover:text-white">
                     {item.index}
                   </span>
-                  <span className="font-display text-3xl font-semibold tracking-[-0.04em] text-white transition-transform duration-300 group-hover:translate-x-3 sm:text-6xl">
+                  <span className="font-display text-2xl font-semibold tracking-[-0.04em] text-white transition-transform duration-300 group-hover:translate-x-3 sm:text-6xl">
                     {item.label}
                   </span>
                 </span>
