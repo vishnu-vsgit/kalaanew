@@ -15,9 +15,7 @@ export function ServicesSection({
   services,
   onEnquireService,
 }: ServicesSectionProps) {
-  const [expandedId, setExpandedId] = useState<string | null>(
-    services[0]?.id ?? null
-  );
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   if (!services || services.length === 0) return null;
 
