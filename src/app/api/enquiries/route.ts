@@ -10,6 +10,8 @@ import {
 } from "@/lib/security/rate-limit";
 import { sendEnquiryNotificationEmail } from "@/lib/email/smtp";
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -95,6 +97,7 @@ export async function POST(request: Request) {
   });
 
   if (!emailResult.delivered) {
+    console.error("[Enquiry SMTP Error]", emailResult.errorMessage);
     return NextResponse.json(
       {
         ok: false,

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { validateEnquiryPayload } from "@/lib/validation/enquiries";
 import type {
   DesignService,
   EnquiryType,
@@ -9,6 +10,9 @@ import type {
   SiteSettings,
   TrainingProgramme,
 } from "@/types/cms";
+
+const FORMSUBMIT_RECIPIENT = "kalaa.png@gmail.com";
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_RECIPIENT}`;
 
 interface ContactSectionProps {
   copy: SectionCopy;
@@ -86,23 +90,64 @@ export function ContactSection({
     setFieldErrors({});
     setSubmitResult(null);
 
+    if (form.website_url.trim()) {
+      setSubmitResult({
+        type: "error",
+        message: "Submission blocked by spam protection.",
+      });
+      setSubmitting(false);
+      return;
+    }
+
+    const validated = validateEnquiryPayload({
+      enquiry_type: activeTab,
+      ...form,
+    });
+
+    if (!validated.success) {
+      setFieldErrors(validated.errors);
+      setSubmitResult({
+        type: "error",
+        message: validated.message,
+      });
+      setSubmitting(false);
+      return;
+    }
+
+    const v = validated.data;
+    const enquiryLabel =
+      v.enquiry_type === "workshop"
+        ? "Training Session Enquiry"
+        : "Project Enquiry";
+    const subject = `[Kalaa.png ${enquiryLabel}] ${v.selected_item} — ${v.full_name}`;
+
     try {
-      const response = await fetch("/api/enquiries", {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
-          enquiry_type: activeTab,
-          ...form,
+          _subject: subject,
+          _replyto: v.email,
+          _captcha: "false",
+          _template: "table",
+          _honey: form.website_url,
+          "Enquiry Type": enquiryLabel,
+          "Full Name": v.full_name,
+          email: v.email,
+          Phone: v.phone,
+          "Selected Option": v.selected_item,
+          Details: v.description,
+          "Referral Source": v.referral_source || "Not provided",
         }),
       });
 
       const rawText = await response.text();
       let data: {
-        ok?: boolean;
-        emailDelivered?: boolean;
+        success?: boolean | string;
         message?: string;
-        error?: string;
-        fieldErrors?: Record<string, string[]>;
       } = {};
 
       try {
@@ -110,27 +155,27 @@ export function ContactSection({
       } catch {
         setSubmitResult({
           type: "error",
-          message: `The server returned an unexpected response (${response.status}). If running locally, restart your dev server, or email vishnu@kalaa.systems directly.`,
+          message: `The mail service returned an unexpected response (${response.status}). Please email ${FORMSUBMIT_RECIPIENT} or ${settings.email} directly.`,
         });
         return;
       }
 
-      if (!response.ok || !data.ok) {
-        if (data.fieldErrors) setFieldErrors(data.fieldErrors);
+      const isSuccess =
+        response.ok && (data.success === true || data.success === "true");
+
+      if (!isSuccess) {
         setSubmitResult({
           type: "error",
           message:
-            data.error ||
-            "Your enquiry could not be submitted. Please check your entries or contact us directly.",
+            data.message ||
+            `Your enquiry could not be submitted. Please try again or email ${FORMSUBMIT_RECIPIENT} directly.`,
         });
         return;
       }
 
       setSubmitResult({
-        type: data.emailDelivered ? "success" : "partial",
-        message:
-          data.message ||
-          "Your enquiry has been recorded. Thank you for reaching out.",
+        type: "success",
+        message: `Thank you — your enquiry has been sent to ${FORMSUBMIT_RECIPIENT}. We will reply shortly.`,
       });
 
       setForm({
@@ -145,8 +190,7 @@ export function ContactSection({
     } catch {
       setSubmitResult({
         type: "error",
-        message:
-          "A network error prevented your submission. Please try again or email vishnu@kalaa.systems.",
+        message: `A network error prevented your submission. Please try again or email ${FORMSUBMIT_RECIPIENT} or ${settings.email}.`,
       });
     } finally {
       setSubmitting(false);
@@ -507,7 +551,7 @@ export function ContactSection({
 
               <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
                 <p className="text-xs text-neutral-400">
-                  Direct to {settings.email}
+                  Direct to {FORMSUBMIT_RECIPIENT}
                 </p>
                 <button
                   type="submit"

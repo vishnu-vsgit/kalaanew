@@ -5,7 +5,7 @@ import { CONFIRMED_SITE_SETTINGS } from "@/lib/defaults";
 export const metadata: Metadata = {
   title: "Privacy Policy (Draft)",
   description:
-    "Review-ready Privacy Policy draft explaining how Kalaa.png handles enquiry submissions, email delivery, database storage and essential administrator session cookies.",
+    "Review-ready Privacy Policy draft explaining how Kalaa.png handles enquiry submissions and email delivery.",
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -77,10 +77,16 @@ export default function PrivacyPolicyPage() {
               3. How Your Information Is Delivered and Handled
             </h2>
             <p>
-              Submitted enquiries are transmitted via encrypted server-side SMTP
-              email directly to {s.email} so {s.brand_name} can review and reply
-              to your message. Enquiries are not stored in an online CMS
-              database.
+              Submitted enquiries are transmitted over HTTPS via FormSubmit
+              (formsubmit.co) to{" "}
+              <a
+                href="mailto:kalaa.png@gmail.com"
+                className="text-white underline underline-offset-4"
+              >
+                kalaa.png@gmail.com
+              </a>{" "}
+              so {s.brand_name} can review and reply to your message. Enquiries
+              are not stored in an online CMS database.
             </p>
           </section>
 

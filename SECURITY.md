@@ -1,13 +1,10 @@
 # Security Architecture — Kalaa.png
 
-## 1. Enquiry Endpoint Protections (`/api/enquiries`)
-- Strict Zod schema validation (field lengths, email format, phone digit checks, confirmed service/programme whitelists).
-- Hidden honeypot field (`website_url`).
-- Sliding-window IP rate limiting using HMAC-SHA256 hashed IPs (`RATE_LIMIT_SALT`).
-- In-memory 10-minute duplicate submission prevention via payload SHA-256 fingerprinting.
-- Server-only authenticated SMTP delivery via TLS (`mx.polpomail.com:465`), with `Reply-To` set to the visitor's email and `From` using your authenticated mailbox.
+## 1. Enquiry Delivery & Protections
+- Public enquiry form validates inputs client-side with shared Zod schemas (`src/lib/validation/enquiries.ts`) and submits over HTTPS via FormSubmit (`https://formsubmit.co/ajax/kalaa.png@gmail.com`) with honeypot (`website_url` / `_honey`) protection — requiring zero server-side email environment variables on Vercel.
+- Optional `/api/enquiries` route retains strict Zod schema validation, hidden honeypot (`website_url`), sliding-window IP rate limiting using HMAC-SHA256 hashed IPs (`RATE_LIMIT_SALT`), 10-minute duplicate submission prevention, and TLS SMTP delivery (`mx.polpomail.com:465`).
 
 ## 2. Secret Management & HTTP Headers
-- `SMTP_PASSWORD` and `RATE_LIMIT_SALT` remain strictly server-side and are never prefixed with `NEXT_PUBLIC_`.
+- Optional server-only credentials (`SMTP_PASSWORD`, `RATE_LIMIT_SALT`) are never prefixed with `NEXT_PUBLIC_`.
 - `.env.local` is excluded from Git via `.gitignore`.
-- `next.config.ts` applies `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and `Content-Security-Policy` headers.
+- `next.config.ts` applies `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and `Content-Security-Policy` (`connect-src 'self' https://formsubmit.co`).
