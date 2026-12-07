@@ -11,8 +11,9 @@ import type {
   TrainingProgramme,
 } from "@/types/cms";
 
-const FORMSUBMIT_RECIPIENT = "kalaa.png@gmail.com";
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_RECIPIENT}`;
+const ENQUIRY_RECIPIENT = "kalaa.png@gmail.com";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "e6a35f07-6bfb-4ccf-a57f-5da0be009c98";
 
 interface ContactSectionProps {
   copy: SectionCopy;
@@ -122,25 +123,25 @@ export function ContactSection({
     const subject = `[Kalaa.png ${enquiryLabel}] ${v.selected_item} — ${v.full_name}`;
 
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          _subject: subject,
-          _replyto: v.email,
-          _captcha: "false",
-          _template: "table",
-          _honey: form.website_url,
-          "Enquiry Type": enquiryLabel,
-          "Full Name": v.full_name,
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject,
+          from_name: v.full_name,
+          name: v.full_name,
           email: v.email,
-          Phone: v.phone,
-          "Selected Option": v.selected_item,
-          Details: v.description,
-          "Referral Source": v.referral_source || "Not provided",
+          replyto: v.email,
+          phone: v.phone,
+          enquiry_type: enquiryLabel,
+          selected_option: v.selected_item,
+          message: v.description,
+          referral_source: v.referral_source || "Not provided",
+          botcheck: false,
         }),
       });
 
@@ -155,7 +156,7 @@ export function ContactSection({
       } catch {
         setSubmitResult({
           type: "error",
-          message: `The mail service returned an unexpected response (${response.status}). Please email ${FORMSUBMIT_RECIPIENT} or ${settings.email} directly.`,
+          message: `The mail service returned an unexpected response (${response.status}). Please email ${ENQUIRY_RECIPIENT} or ${settings.email} directly.`,
         });
         return;
       }
@@ -168,14 +169,14 @@ export function ContactSection({
           type: "error",
           message:
             data.message ||
-            `Your enquiry could not be submitted. Please try again or email ${FORMSUBMIT_RECIPIENT} directly.`,
+            `Your enquiry could not be submitted. Please try again or email ${ENQUIRY_RECIPIENT} directly.`,
         });
         return;
       }
 
       setSubmitResult({
         type: "success",
-        message: `Thank you — your enquiry has been sent to ${FORMSUBMIT_RECIPIENT}. We will reply shortly.`,
+        message: `Thank you — your enquiry has been sent to ${ENQUIRY_RECIPIENT}. We will reply shortly.`,
       });
 
       setForm({
@@ -190,7 +191,7 @@ export function ContactSection({
     } catch {
       setSubmitResult({
         type: "error",
-        message: `A network error prevented your submission. Please try again or email ${FORMSUBMIT_RECIPIENT} or ${settings.email}.`,
+        message: `A network error prevented your submission. Please try again or email ${ENQUIRY_RECIPIENT} or ${settings.email}.`,
       });
     } finally {
       setSubmitting(false);
@@ -551,7 +552,7 @@ export function ContactSection({
 
               <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
                 <p className="text-xs text-neutral-400">
-                  Direct to {FORMSUBMIT_RECIPIENT}
+                  Direct to {ENQUIRY_RECIPIENT}
                 </p>
                 <button
                   type="submit"

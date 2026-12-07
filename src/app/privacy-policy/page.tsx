@@ -77,8 +77,8 @@ export default function PrivacyPolicyPage() {
               3. How Your Information Is Delivered and Handled
             </h2>
             <p>
-              Submitted enquiries are transmitted over HTTPS via FormSubmit
-              (formsubmit.co) to{" "}
+              Submitted enquiries are transmitted over HTTPS via Web3Forms
+              (web3forms.com) to{" "}
               <a
                 href="mailto:kalaa.png@gmail.com"
                 className="text-white underline underline-offset-4"
