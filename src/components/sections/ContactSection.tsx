@@ -11,7 +11,6 @@ import type {
   TrainingProgramme,
 } from "@/types/cms";
 
-const ENQUIRY_RECIPIENT = "kalaa.png@gmail.com";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_ACCESS_KEY = "e6a35f07-6bfb-4ccf-a57f-5da0be009c98";
 
@@ -156,7 +155,7 @@ export function ContactSection({
       } catch {
         setSubmitResult({
           type: "error",
-          message: `The mail service returned an unexpected response (${response.status}). Please email ${ENQUIRY_RECIPIENT} or ${settings.email} directly.`,
+          message: `The mail service returned an unexpected response (${response.status}). Please email ${settings.email} directly.`,
         });
         return;
       }
@@ -169,14 +168,15 @@ export function ContactSection({
           type: "error",
           message:
             data.message ||
-            `Your enquiry could not be submitted. Please try again or email ${ENQUIRY_RECIPIENT} directly.`,
+            `Your enquiry could not be submitted. Please try again or email ${settings.email} directly.`,
         });
         return;
       }
 
       setSubmitResult({
         type: "success",
-        message: `Thank you — your enquiry has been sent to ${ENQUIRY_RECIPIENT}. We will reply shortly.`,
+        message:
+          "Thank you — your enquiry has been sent to Kalaa.png. We will reply within 24 hours.",
       });
 
       setForm({
@@ -191,7 +191,7 @@ export function ContactSection({
     } catch {
       setSubmitResult({
         type: "error",
-        message: `A network error prevented your submission. Please try again or email ${ENQUIRY_RECIPIENT} or ${settings.email}.`,
+        message: `A network error prevented your submission. Please try again or email ${settings.email}.`,
       });
     } finally {
       setSubmitting(false);
@@ -566,7 +566,7 @@ export function ContactSection({
 
               <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 xl:flex-row xl:items-center">
                 <p className="text-xs text-neutral-400">
-                  Replies within 24h · Direct to {ENQUIRY_RECIPIENT}
+                  Replies within 24h · Direct to {settings.email}
                 </p>
                 <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
                   <a

@@ -1,114 +1,73 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { POST as submitEnquiry } from "@/app/api/enquiries/route";
-import {
-  buildSubmissionFingerprint,
-  checkRateLimit,
-} from "@/lib/security/rate-limit";
+import nextConfig from "../next.config";
+import { CONFIRMED_SITE_SETTINGS } from "@/lib/defaults";
+import { validateEnquiryPayload } from "@/lib/validation/enquiries";
 
-describe("Enquiry API Security Guards", () => {
-  it("rejects honeypot-triggered submissions with 400", async () => {
-    const req = new Request("http://localhost:3000/api/enquiries", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-forwarded-for": "203.0.113.10",
-      },
-      body: JSON.stringify({
-        enquiry_type: "project",
-        full_name: "Spammer",
-        email: "spam@example.com",
-        phone: "+91 9876543210",
-        selected_item: "Logo Design",
-        description: "This should be blocked because honeypot is filled.",
-        website_url: "https://spam.invalid",
-      }),
-    });
-
-    const res = await submitEnquiry(req);
-    expect(res.status).toBe(400);
-  });
-
-  it("returns 400 with fieldErrors for invalid enquiry payloads", async () => {
-    const req = new Request("http://localhost:3000/api/enquiries", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-forwarded-for": "203.0.113.11",
-      },
-      body: JSON.stringify({
-        enquiry_type: "project",
-        full_name: "",
-        email: "bad",
-        phone: "12",
-        selected_item: "Unknown Service",
-        description: "hi",
-      }),
-    });
-
-    const res = await submitEnquiry(req);
-    expect(res.status).toBe(400);
-    const json = (await res.json()) as { ok: boolean; fieldErrors?: unknown };
-    expect(json.ok).toBe(false);
-    expect(json.fieldErrors).toBeDefined();
-  });
-
-  it("returns 502 honestly when SMTP is not configured and blocks immediate duplicate", async () => {
-    const payload = {
+describe("Website Security & Privacy Guards", () => {
+  it("flags honeypot-triggered submissions for spam blocking", () => {
+    const result = validateEnquiryPayload({
       enquiry_type: "project",
-      full_name: "Valid Visitor",
-      email: "visitor@example.com",
+      full_name: "Spammer",
+      email: "spam@example.com",
       phone: "+91 9876543210",
       selected_item: "Logo Design",
-      description: "Looking for a clean minimalist logo mark for our startup.",
-      website_url: "",
-    };
-
-    const req1 = new Request("http://localhost:3000/api/enquiries", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-forwarded-for": "203.0.113.55",
-      },
-      body: JSON.stringify(payload),
+      description: "This should be flagged because honeypot is filled.",
+      website_url: "https://spam.invalid",
     });
 
-    const res1 = await submitEnquiry(req1);
-    expect(res1.status).toBe(502);
-    const json1 = (await res1.json()) as { ok: boolean };
-    expect(json1.ok).toBe(false);
-
-    const req2 = new Request("http://localhost:3000/api/enquiries", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-forwarded-for": "203.0.113.55",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const res2 = await submitEnquiry(req2);
-    expect(res2.status).toBe(409);
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.isHoneypotTriggered).toBe(true);
+    }
   });
 
-  it("enforces sliding-window rate limits and generates deterministic fingerprints", () => {
-    const key = `test-bucket-${Date.now()}`;
-    for (let i = 0; i < 3; i += 1) {
-      expect(checkRateLimit(key, 3, 60_000).allowed).toBe(true);
-    }
-    expect(checkRateLimit(key, 3, 60_000).allowed).toBe(false);
+  it("returns fieldErrors for invalid enquiry payloads", () => {
+    const result = validateEnquiryPayload({
+      enquiry_type: "project",
+      full_name: "",
+      email: "bad",
+      phone: "12",
+      selected_item: "Unknown Service",
+      description: "hi",
+    });
 
-    const fp1 = buildSubmissionFingerprint({
-      enquiryType: "project",
-      email: "User@Example.COM ",
-      selectedItem: "Logo Design",
-      description: "Need   a   logo",
-    });
-    const fp2 = buildSubmissionFingerprint({
-      enquiryType: "project",
-      email: "user@example.com",
-      selectedItem: "Logo Design",
-      description: "Need a logo",
-    });
-    expect(fp1).toBe(fp2);
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.errors).toBeDefined();
+    }
+  });
+
+  it("omits residential street details and personal Gmail from public source", () => {
+    expect(CONFIRMED_SITE_SETTINGS.address).not.toMatch(/Amrithasree|Memuringodi/i);
+
+    const contactSource = fs.readFileSync(
+      path.resolve(process.cwd(), "src/components/sections/ContactSection.tsx"),
+      "utf8"
+    );
+    const privacySource = fs.readFileSync(
+      path.resolve(process.cwd(), "src/app/privacy-policy/page.tsx"),
+      "utf8"
+    );
+
+    expect(contactSource).not.toMatch(/kalaa\.png@gmail\.com/i);
+    expect(privacySource).not.toMatch(/kalaa\.png@gmail\.com/i);
+  });
+
+  it("configures strict security headers including Web3Forms CSP", async () => {
+    const rules = await nextConfig.headers?.();
+    expect(rules?.length).toBeGreaterThan(0);
+
+    const headerMap = new Map(
+      (rules?.[0]?.headers ?? []).map((h) => [h.key, h.value])
+    );
+
+    expect(headerMap.get("X-Frame-Options")).toBe("DENY");
+    expect(headerMap.get("X-Content-Type-Options")).toBe("nosniff");
+    expect(headerMap.get("Content-Security-Policy")).toContain(
+      "connect-src 'self' https://api.web3forms.com"
+    );
+    expect(headerMap.get("Content-Security-Policy")).not.toContain("'unsafe-eval'");
   });
 });

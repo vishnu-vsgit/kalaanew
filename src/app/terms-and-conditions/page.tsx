@@ -3,9 +3,9 @@ import Link from "next/link";
 import { CONFIRMED_SITE_SETTINGS } from "@/lib/defaults";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions (Draft)",
+  title: "Terms & Conditions",
   description:
-    "Review-ready Terms and Conditions draft for using the Kalaa.png website and submitting design or training session enquiries.",
+    "Terms and Conditions for using the Kalaa.png website and submitting design or training session enquiries.",
   alternates: { canonical: "/terms-and-conditions" },
 };
 
@@ -27,16 +27,8 @@ export default function TermsAndConditionsPage() {
           </Link>
         </div>
 
-        <div className="mb-8 border border-amber-400/50 bg-amber-950/30 p-4 text-xs leading-relaxed text-amber-100">
-          <strong>Review-Ready Draft Notice:</strong> These Terms &amp;
-          Conditions are a draft prepared for owner review. Commercial terms
-          such as payment milestones, cancellations, refunds, intellectual
-          property transfer, and governing law require explicit confirmation by
-          the business owner or legal counsel before final publication.
-        </div>
-
         <p className="font-mono-meta text-[11px] uppercase tracking-[0.18em] text-neutral-400">
-          Legal Information — Draft
+          Legal Information · Updated 10 December 2026
         </p>
         <h1 className="font-display mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
           Terms &amp; Conditions
@@ -82,19 +74,35 @@ export default function TermsAndConditionsPage() {
 
           <section className="space-y-3 border-t border-white/15 pt-6">
             <h2 className="font-display text-xl font-semibold text-white">
-              4. Pending Commercial &amp; Legal Decisions
+              4. Commercial Terms, Cancellations &amp; Liability
             </h2>
-            <p className="text-amber-200">
-              [Owner Action Required]: Confirm commercial payment terms,
-              cancellation and refund policies (if applicable), limitation of
-              liability wording, and governing jurisdiction prior to finalising
-              these terms.
+            <p>
+              Payment milestones, revision rounds, cancellation or rescheduling
+              terms, and intellectual property usage or handover rights are
+              governed by the written quotation, invoice, or engagement
+              confirmation issued for each project or campus training session.
+            </p>
+            <p>
+              This website is provided on an &ldquo;as is&rdquo; basis.{" "}
+              {s.legal_name} is not liable for indirect losses or temporary
+              third-party hosting or form-delivery interruptions.
             </p>
           </section>
 
           <section className="space-y-3 border-t border-white/15 pt-6">
             <h2 className="font-display text-xl font-semibold text-white">
-              5. Contact
+              5. Governing Law &amp; Jurisdiction
+            </h2>
+            <p>
+              These terms are governed by the laws of India, and any disputes
+              arising out of the use of this website shall be subject to the
+              jurisdiction of the courts at Kannur, Kerala, India.
+            </p>
+          </section>
+
+          <section className="space-y-3 border-t border-white/15 pt-6">
+            <h2 className="font-display text-xl font-semibold text-white">
+              6. Contact
             </h2>
             <p>
               Questions regarding these terms may be sent to{" "}

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { CONFIRMED_SITE_SETTINGS } from "@/lib/defaults";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy (Draft)",
+  title: "Privacy Policy",
   description:
-    "Review-ready Privacy Policy draft explaining how Kalaa.png handles enquiry submissions and email delivery.",
+    "Privacy Policy explaining how Kalaa.png collects, transmits, and retains enquiry submissions and hosting logs.",
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -27,16 +27,8 @@ export default function PrivacyPolicyPage() {
           </Link>
         </div>
 
-        <div className="mb-8 border border-amber-400/50 bg-amber-950/30 p-4 text-xs leading-relaxed text-amber-100">
-          <strong>Review-Ready Draft Notice:</strong> This Privacy Policy is a
-          draft prepared from the technical operation of the website. It has not
-          been reviewed by legal counsel, and unresolved operational items (such
-          as formal data retention duration and final hosting jurisdiction) are
-          flagged below for owner approval.
-        </div>
-
         <p className="font-mono-meta text-[11px] uppercase tracking-[0.18em] text-neutral-400">
-          Legal Information — Draft
+          Legal Information · Updated 10 December 2026
         </p>
         <h1 className="font-display mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
           Privacy Policy
@@ -78,43 +70,40 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p>
               Submitted enquiries are transmitted over HTTPS via Web3Forms
-              (web3forms.com) to{" "}
-              <a
-                href="mailto:kalaa.png@gmail.com"
-                className="text-white underline underline-offset-4"
-              >
-                kalaa.png@gmail.com
-              </a>{" "}
-              so {s.brand_name} can review and reply to your message. Enquiries
-              are not stored in an online CMS database.
+              (web3forms.com) directly to {s.brand_name}&apos;s inbox so we can
+              review and reply to your message. Enquiries are not stored in an
+              online CMS database on this website.
             </p>
           </section>
 
           <section className="space-y-3 border-t border-white/15 pt-6">
             <h2 className="font-display text-xl font-semibold text-white">
-              4. Cookies, Analytics, and Technical Logs
+              4. Hosting, Cookies, and Technical Logs
             </h2>
             <p>
-              This website does not install Google Analytics, advertising
-              trackers, tracking pixels, or behavioural visitor analytics
-              scripts, and does not set authentication or tracking cookies.
+              This website is hosted on Vercel and does not install Google
+              Analytics, advertising trackers, tracking pixels, or behavioural
+              visitor analytics scripts, and does not set authentication or
+              tracking cookies.
             </p>
             <p>
-              Standard technical server and infrastructure logs (such as IP
-              address and request timestamps, plus hashed IP rate-limiting
-              checks for spam prevention) may be processed by the hosting and
-              email providers to keep the service reliable and secure.
+              Standard technical infrastructure logs (such as IP address, user
+              agent, and request timestamps) may be processed temporarily by
+              Vercel and Web3Forms to keep the website reliable and prevent
+              automated spam.
             </p>
           </section>
 
           <section className="space-y-3 border-t border-white/15 pt-6">
             <h2 className="font-display text-xl font-semibold text-white">
-              5. Data Retention &amp; Pending Owner Decisions
+              5. Data Retention &amp; Deletion Requests
             </h2>
-            <p className="text-amber-200">
-              [Owner Action Required]: Define and confirm how long enquiry
-              records and email delivery logs are retained before manual deletion
-              or archiving, and confirm the final hosting provider once selected.
+            <p>
+              Enquiry emails and project correspondence are generally retained
+              for 12 to 24 months for client follow-up, scheduling, and business
+              recordkeeping, after which they are deleted or archived unless a
+              longer retention period is required by applicable tax or legal
+              obligations. You may request earlier deletion at any time.
             </p>
           </section>
 

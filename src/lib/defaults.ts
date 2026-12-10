@@ -23,7 +23,7 @@ export const CONFIRMED_SITE_SETTINGS: SiteSettings = {
   email: "vishnu@kalaa.systems",
   phone: "+91 8778944493",
   whatsapp: "+91 8778944493",
-  address: "Amrithasree House, Memuringodi Rd., Peravoor, 670673",
+  address: "Peravoor, Kannur, Kerala — 670673",
   instagram_url:
     "https://www.instagram.com/kalaaa_png?fqnt=ZDNlZDc0MzIxNw==",
   gst_registered: true,

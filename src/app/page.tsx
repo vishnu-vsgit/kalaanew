@@ -26,8 +26,8 @@ export default function HomePage() {
     telephone: data.settings.phone.replace(/\s+/g, ""),
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Amrithasree House, Memuringodi Rd.",
       addressLocality: "Peravoor",
+      addressRegion: "Kerala",
       postalCode: "670673",
       addressCountry: "IN",
     },
