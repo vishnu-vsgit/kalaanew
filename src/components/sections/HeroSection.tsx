@@ -51,8 +51,8 @@ export function HeroSection({ hero, settings }: HeroSectionProps) {
           </h1>
         </div>
 
-        <div className="grid items-end gap-5 border-t border-white/15 pt-5 sm:gap-6 sm:pt-6 md:grid-cols-12">
-          <div className="md:col-span-7">
+        <div className="grid items-end gap-5 border-t border-white/15 pt-5 sm:gap-6 sm:pt-6 lg:grid-cols-12">
+          <div className="lg:col-span-6">
             <p
               data-hero-reveal
               className="max-w-xl text-base font-normal leading-relaxed text-neutral-200 sm:text-xl md:text-2xl"
@@ -63,11 +63,17 @@ export function HeroSection({ hero, settings }: HeroSectionProps) {
 
           <div
             data-hero-reveal
-            className="flex items-center md:col-span-5 md:justify-end"
+            className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:col-span-6 lg:justify-end"
           >
             <MagneticButton
+              href="#work"
+              className="inline-flex min-h-[48px] w-full items-center justify-center whitespace-nowrap border border-white/30 px-6 py-3 font-mono-meta text-xs uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white hover:text-black sm:min-h-[52px] sm:w-auto sm:px-6 sm:py-3.5"
+            >
+              View Work
+            </MagneticButton>
+            <MagneticButton
               href="#contact"
-              className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 bg-white px-6 py-3 text-sm font-semibold tracking-tight text-black transition-colors hover:bg-neutral-200 sm:min-h-[52px] sm:w-auto sm:justify-center sm:px-7 sm:py-3.5"
+              className="inline-flex min-h-[48px] w-full items-center justify-between gap-3 whitespace-nowrap bg-white px-6 py-3 text-sm font-semibold tracking-tight text-black transition-colors hover:bg-neutral-200 sm:min-h-[52px] sm:w-auto sm:justify-center sm:px-7 sm:py-3.5"
             >
               <span>{hero.primary_cta}</span>
               <ArrowDownRight className="h-4 w-4 shrink-0" aria-hidden="true" />

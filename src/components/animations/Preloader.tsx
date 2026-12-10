@@ -31,11 +31,11 @@ export function Preloader({ brandName, logoUrl, logoAlt }: PreloaderProps) {
 
     const leaveTimer = window.setTimeout(() => {
       setPhase("leaving");
-    }, 650);
+    }, 350);
 
     const doneTimer = window.setTimeout(() => {
       setPhase("done");
-    }, 1150);
+    }, 800);
 
     return () => {
       window.clearTimeout(leaveTimer);

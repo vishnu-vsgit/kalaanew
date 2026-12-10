@@ -60,28 +60,6 @@ export function SiteHeader({ settings, hasProjects }: SiteHeaderProps) {
           Let&apos;s work together
         </MagneticButton>
       </div>
-
-      {/* Mobile anchor bar — replaces hamburger menu with instant 1-tap navigation */}
-      <nav
-        aria-label="Mobile quick navigation"
-        className="no-scrollbar flex items-center justify-between gap-4 overflow-x-auto border-t border-white/10 px-4 py-2 md:hidden"
-      >
-        {navItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className="shrink-0 py-1 font-mono-meta text-[10px] uppercase tracking-[0.15em] text-neutral-300 transition-colors hover:text-white"
-          >
-            {item.label}
-          </a>
-        ))}
-        <a
-          href="#contact"
-          className="shrink-0 py-1 font-mono-meta text-[10px] uppercase tracking-[0.15em] text-white underline underline-offset-4"
-        >
-          Contact
-        </a>
-      </nav>
     </header>
   );
 }

@@ -120,7 +120,7 @@ export function ContactSection({
       v.enquiry_type === "workshop"
         ? "Training Session Enquiry"
         : "Project Enquiry";
-    const subject = `[Kalaa.png ${enquiryLabel}] ${v.selected_item} — ${v.full_name}`;
+    const subject = `Kalaa.png Website — ${enquiryLabel}: ${v.selected_item}`;
 
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
@@ -132,7 +132,7 @@ export function ContactSection({
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
           subject,
-          from_name: v.full_name,
+          from_name: "Kalaa.png Studio",
           name: v.full_name,
           email: v.email,
           replyto: v.email,
@@ -200,6 +200,20 @@ export function ContactSection({
 
   const cleanPhone = settings.phone.replace(/\s+/g, "");
   const cleanWhatsapp = settings.whatsapp.replace(/[^\d]/g, "");
+  const whatsappMessage = (() => {
+    const topic =
+      form.selected_item ||
+      (activeTab === "workshop"
+        ? "a training session"
+        : "a design project");
+    const lines = [
+      `Hi Kalaa.png, I'd like to enquire about ${topic}.`,
+      form.full_name.trim() ? `Name: ${form.full_name.trim()}` : null,
+      form.description.trim() ? `Details: ${form.description.trim()}` : null,
+    ].filter(Boolean);
+    return encodeURIComponent(lines.join("\n"));
+  })();
+  const whatsappQuickUrl = `https://wa.me/${cleanWhatsapp}?text=${whatsappMessage}`;
 
   return (
     <section
@@ -231,7 +245,7 @@ export function ContactSection({
           <div className="order-2 lg:order-1 lg:col-span-5">
             <div className="grid h-full grid-cols-1 gap-5 border border-white/15 bg-neutral-950/50 p-5 sm:grid-cols-2 sm:p-8 lg:flex lg:flex-col lg:justify-between lg:gap-6">
               <div className="border-b border-white/10 pb-5 sm:border-b-0 sm:pb-0 lg:border-b lg:pb-6">
-                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-400">
                   Email
                 </p>
                 <a
@@ -243,7 +257,7 @@ export function ContactSection({
               </div>
 
               <div className="border-b border-white/10 pb-5 sm:border-b-0 sm:pb-0 lg:border-b lg:pb-6">
-                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-400">
                   Telephone &amp; WhatsApp
                 </p>
                 <div className="mt-1.5 flex flex-col gap-2.5">
@@ -254,7 +268,7 @@ export function ContactSection({
                     {settings.phone}
                   </a>
                   <a
-                    href={`https://wa.me/${cleanWhatsapp}`}
+                    href={whatsappQuickUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[42px] w-fit items-center gap-2 border border-white/30 px-4 py-2 font-mono-meta text-[10px] uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-black sm:text-[11px]"
@@ -266,7 +280,7 @@ export function ContactSection({
               </div>
 
               <div className="border-b border-white/10 pb-5 sm:border-b-0 sm:pb-0 lg:border-b lg:pb-6">
-                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-400">
                   Instagram
                 </p>
                 <a
@@ -281,7 +295,7 @@ export function ContactSection({
               </div>
 
               <div>
-                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-neutral-400">
                   Studio Address
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
@@ -550,21 +564,32 @@ export function ContactSection({
                 </div>
               ) : null}
 
-              <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
+              <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 xl:flex-row xl:items-center">
                 <p className="text-xs text-neutral-400">
-                  Direct to {ENQUIRY_RECIPIENT}
+                  Replies within 24h · Direct to {ENQUIRY_RECIPIENT}
                 </p>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center whitespace-nowrap bg-white px-7 py-3 font-mono-meta text-xs font-medium uppercase tracking-[0.14em] text-black transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-                >
-                  {submitting
-                    ? "Submitting..."
-                    : activeTab === "workshop"
-                      ? "Send Training Session Enquiry"
-                      : "Send Project Enquiry"}
-                </button>
+                <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+                  <a
+                    href={whatsappQuickUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap border border-white/30 px-5 py-3 font-mono-meta text-xs uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white hover:text-black sm:w-auto"
+                  >
+                    <span>Quick WhatsApp</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center whitespace-nowrap bg-white px-7 py-3 font-mono-meta text-xs font-medium uppercase tracking-[0.14em] text-black transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  >
+                    {submitting
+                      ? "Submitting..."
+                      : activeTab === "workshop"
+                        ? "Send Training Session Enquiry"
+                        : "Send Project Enquiry"}
+                  </button>
+                </div>
               </div>
             </form>
           </div>
