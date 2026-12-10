@@ -112,13 +112,13 @@ export function FooterSection({ settings }: FooterSectionProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright Bar aligned on the exact same 12-col grid */}
-        <div className="grid gap-3 border-t border-white/15 pt-5 font-mono-meta text-[11px] uppercase tracking-[0.12em] text-neutral-500 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <p className="lg:col-span-5">
+        {/* Bottom Copyright Bar */}
+        <div className="flex flex-col gap-2 border-t border-white/15 pt-5 font-mono-meta text-[11px] tracking-[0.08em] text-neutral-400 sm:flex-row sm:items-center sm:justify-between">
+          <p className="uppercase tracking-[0.12em]">
             &copy; {currentYear} {settings.legal_name}.
           </p>
-          <p className="hidden text-neutral-500 sm:block lg:col-span-7">
-            {settings.tagline}
+          <p className="sm:text-right">
+            Designed &amp; Maintained by Vishnu VS
           </p>
         </div>
       </div>
